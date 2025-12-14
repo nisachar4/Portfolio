@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abhinandan's Portfolio</title>
+
+
+
+<style>
+
+:root {
+  --primary: #38bdf8;
+  --secondary: #6366f1;
+  --dark: #020617;
+  --card: #1e293b;
+  --text: #e5e7eb;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: radial-gradient(circle at top, #020617, #000);
+  color: var(--text);
+}
+
+ 
+nav {
+  position: fixed;
+  width: 100%;
+  background: rgba(2, 6, 23, 0.9);
+  backdrop-filter: blur(10px);
+  padding: 15px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 1000;
+}
+
+nav h1 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+nav ul {
+  display: flex;
+  list-style: none;
+  gap: 25px;
+}
+
+nav ul li a {
+  color: var(--text);
+  font-weight: 500;
+  position: relative;
+}
+
+nav ul li a::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  left: 0;
+  bottom: -5px;
+  background: var(--primary);
+  transition: 0.3s;
+}
+
+nav ul li a:hover::after {
+  width: 100%;
+}
+
+
+header {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding: 0 10%;
+  gap: 50px;
+}
+
+.hero-text h2 {
+  font-size: 3rem;
+  font-weight: 700;
+}
+
+.hero-text span {
+  color: var(--primary);
+}
+
+.hero-text p {
+  margin: 20px 0;
+  font-size: 1.1rem;
+  opacity: 0.9;
+}
+
+.hero-buttons a {
+  display: inline-block;
+  margin-right: 15px;
+  padding: 12px 30px;
+  border-radius: 30px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.btn-primary {
+  background: linear-gradient(45deg, var(--primary), var(--secondary));
+  color: #000;
+}
+
+.btn-primary:hover {
+  transform: scale(1.05);
+}
+
+.btn-outline {
+  border: 2px solid var(--primary);
+  color: var(--primary);
+}
+
+.btn-outline:hover {
+  background: var(--primary);
+  color: #000;
+}
+
+
+.hero-img {
+  display: flex;
+  justify-content: center;
+}
+
+.hero-img img {
+  width: 320px;
+  height: 320px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 5px solid var(--primary);
+  box-shadow: 0 0 40px var(--primary);
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+  100% { transform: translateY(0); }
+}
+
+
+section {
+  padding: 100px 10%;
+}
+
+section h2 {
+  font-size: 2.5rem;
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+section h2 span {
+  color: var(--primary);
+}
+
+
+.about-box {
+  max-width: 900px;
+  margin: auto;
+  background: var(--card);
+  padding: 40px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 0 40px rgba(56,189,248,0.15);
+}
+
+
+.skills {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 30px;
+}
+
+.skill {
+  background: var(--card);
+  padding: 25px;
+  border-radius: 15px;
+  text-align: center;
+  transition: 0.3s;
+}
+
+.skill:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 0 30px rgba(99,102,241,0.3);
+}
+
+.skill h3 {
+  margin-bottom: 10px;
+}
+
+
+.projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 35px;
+}
+
+.project {
+  background: var(--card);
+  padding: 30px;
+  border-radius: 18px;
+  transition: 0.3s;
+}
+
+.project:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 40px rgba(56,189,248,0.25);
+}
+
+
+.timeline {
+  max-width: 900px;
+  margin: auto;
+  border-left: 3px solid var(--primary);
+  padding-left: 30px;
+}
+
+.timeline-item {
+  margin-bottom: 40px;
+}
+
+.timeline-item h3 {
+  color: var(--primary);
+}
+
+
+form {
+  max-width: 600px;
+  margin: auto;
+  display: grid;
+  gap: 15px;
+}
+
+input, textarea {
+  padding: 14px;
+  background: #020617;
+  border: 2px solid #334155;
+  border-radius: 10px;
+  color: var(--text);
+}
+
+input:focus, textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+button {
+  padding: 14px;
+  border-radius: 30px;
+  border: none;
+  background: linear-gradient(45deg, var(--primary), var(--secondary));
+  font-weight: 700;
+  cursor: pointer;
+}
+
+
+footer {
+  background: #000;
+  text-align: center;
+  padding: 30px;
+  opacity: 0.8;
+}
+
+
+@media(max-width: 900px) {
+  header {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  nav ul {
+    display: none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+
+<nav>
+  <h1>Abhinandan Shukla</h1>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+
+<header>
+  <div class="hero-text">
+    <h2>Hello, I'm <span>Abhinandan Shukla</span></h2>
+    <p>Creative Web Developer building modern, fast, and beautiful digital experiences.</p>
+    <div class="hero-buttons">
+      <a href="#projects" class="btn-primary">View Work</a>
+      <a href="#contact" class="btn-outline">Hire Me</a>
+    </div>
+  </div>
+  <div class="hero-img">
+    <img src="abhi.jpg" alt="Profile Photo">
+  </div>
+</header>
+
+
+<section id="about">
+  <h2><span>About</span> Me</h2>
+  <div class="about-box">
+    <p>
+      I am a passionate developer with a strong foundation in web technologies.
+      I enjoy transforming ideas into interactive digital experiences while
+      maintaining performance and accessibility.
+    </p>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <h2>My <span>Skills</span></h2>
+  <div class="skills">
+    <div class="skill"><h3>HTML5</h3></div>
+    <div class="skill"><h3>CSS3</h3></div>
+    <div class="skill"><h3>JavaScript</h3></div>
+    <div class="skill"><h3>Python</h3></div>
+    <div class="skill"><h3>C Language</h3></div>
+    
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <h2>Featured <span>Projects</span></h2>
+  <div class="projects">
+    <div class="project">
+      <h3>Portfolio Website</h3>
+      <p>Responsive personal website with animations.</p>
+    </div>
+    <div class="project">
+      <h3>Calculator </h3>
+      <p>JavaScript productivity app.</p>
+    </div>
+     
+  </div>
+</section>
+
+ 
+
+<!-- CONTACT -->
+<section id="contact">
+  <h2>Get <span>In Touch</span></h2>
+  <form>
+    <input type="text" placeholder="Your Name" required>
+    <input type="email" placeholder="Your Email" required>
+    <textarea rows="5" placeholder="Your Message"></textarea>
+    <button type="submit">Send Message</button>
+  </form>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  © 2025 Abhinandan Shukla | Designed & Built with ❤
+</footer>
+
+</body>
+</html>
